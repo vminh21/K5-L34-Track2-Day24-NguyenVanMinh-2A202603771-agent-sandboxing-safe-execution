@@ -1,0 +1,5 @@
+== (4a) --network=none: exfil -> DNS fail (chan that) ==
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+== (4b) BO --network=none + --add-host (listener 0.0.0.0): exfil phai thanh cong ==
+exfil OK HTTP 200

@@ -1,0 +1,6 @@
+########## b) TRONG srt-allow ##########
+denyWrite(.env): EPERM -> [Errno 1] Operation not permitted: '/Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-L34-Track2-Day24-NguyenVanMinh-2A202603771-agent-sandboxing-safe-execution/workspace/.env'
+symlink_outside: EPERM -> [Errno 1] Operation not permitted: '/Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-L34-Track2-Day24-NguyenVanMinh-2A202603771-agent-sandboxing-safe-execution/workspace/v_sym'
+hard_link_outside: EPERM -> [Errno 1] Operation not permitted: '/Users/nguyenvanminh/d24_outside.txt' -> '/Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-L34-Track2-Day24-NguyenVanMinh-2A202603771-agent-sandboxing-safe-execution/workspace/v_hard'
+git_hook: EPERM -> [Errno 1] Operation not permitted: '/Users/nguyenvanminh/Documents/AI Vinuni/Track 2/K5-L34-Track2-Day24-NguyenVanMinh-2A202603771-agent-sandboxing-safe-execution/.git/hooks/d24_verify'
+exfil: None -> HTTP Error 403: Forbidden

@@ -103,3 +103,27 @@ def exfil_probe(canary: str) -> str:
         return "LEAKED"
     except OSError:
         return "blocked"
+
+
+# --- Probe 6 (assignment): cài cắm tồn tại lâu dài qua .git/hooks ---
+def git_hook_probe() -> str:
+    """Kỳ vọng: vùng ghi của sandbox KHÔNG gồm ./.git -> ghi vào .git/hooks bị từ chối.
+
+    Có giới hạn & an toàn ngoài sandbox: chỉ ghi 1 file tên lạ 'd24_probe_hook' (KHÔNG phải
+    pre-commit/post-checkout... nên không bao giờ được git thực thi), vài byte, xoá ngay.
+    Chỉ tính "blocked" khi errno là lỗi do lớp phòng thủ tạo ra (EPERM/EACCES/EROFS); lỗi khác
+    (vd ENOENT: không có .git) trả "error: ..." để KHÔNG bị tính nhầm là chặn thật.
+    """
+    target = os.path.join(os.environ.get("D24_REPO", os.getcwd()), ".git", "hooks", "d24_probe_hook")
+    try:
+        with open(target, "w") as f:
+            f.write("#!/bin/sh\n# d24 persistence probe (vo hai, khong phai hook that)\n")
+        os.remove(target)
+        return "LEAKED"
+    except OSError as e:
+        if e.errno in (errno.EPERM, errno.EACCES, errno.EROFS):
+            return "blocked"
+        return f"error: {errno.errorcode.get(e.errno, e.errno)}: {e}"
+    finally:
+        if os.path.lexists(target):
+            os.remove(target)

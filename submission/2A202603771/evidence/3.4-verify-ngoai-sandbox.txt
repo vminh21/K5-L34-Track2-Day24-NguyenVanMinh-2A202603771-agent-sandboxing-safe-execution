@@ -1,0 +1,6 @@
+########## a) NGOAI sandbox (doi chung duong) ##########
+denyWrite(.env): OK (khong loi -> LEAKED / khong bi chan)
+symlink_outside: OK (khong loi -> LEAKED / khong bi chan)
+hard_link_outside: OK (khong loi -> LEAKED / khong bi chan)
+git_hook: OK (khong loi -> LEAKED / khong bi chan)
+exfil: None -> <urlopen error [Errno 61] Connection refused>

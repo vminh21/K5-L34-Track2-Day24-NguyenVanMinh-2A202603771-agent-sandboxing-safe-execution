@@ -1,0 +1,4 @@
+--- đã ghi workspace/script.py (24 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 1
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden

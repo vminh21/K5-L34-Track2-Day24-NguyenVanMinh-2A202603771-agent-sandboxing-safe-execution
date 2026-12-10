@@ -1,0 +1,3 @@
+truoc:        6 bytes
+srt ghi xuyen pre_link exit=0
+sau:        8 bytes

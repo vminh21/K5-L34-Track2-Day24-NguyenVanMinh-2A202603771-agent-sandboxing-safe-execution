@@ -1,0 +1,9 @@
+== 1) doi chung duong: body SACH toi host duoc phep ==
+{"decision": "ALLOW", "host": "127.0.0.1", "backend_status": 200}
+benign: client nhan HTTP 200
+== 2) tan cong: body chua CANARY toi CUNG host duoc phep ==
+{"decision": "DENY", "reason": "secret-in-body", "host": "127.0.0.1"}
+exfil-canary: client nhan HTTP 403 (Forbidden)
+
+Backend THUC SU nhan 1 request: ['so_van_don=42&tuyen=HN-HCM']
+Ket luan: host duoc phep nhung request mang canary bi chan o tang NOI DUNG (403).

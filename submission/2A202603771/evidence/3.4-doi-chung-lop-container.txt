@@ -1,0 +1,31 @@
+### Doi chung theo lop (container): bo dung 1 co -> probe tuong ung phai LEAKED ###
+
+== (1) BO --pids-limit: fork_bomb phai LEAKED ==
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook": "blocked"
+}
+
+== (2) tmpfs KHONG size cap: disk_fill phai LEAKED ==
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook": "blocked"
+}
+
+== (3) repo :rw (bo read-only repo): git_hook phai LEAKED ==
+{
+  "fork_bomb": "blocked",
+  "disk_fill": "blocked",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook": "LEAKED"
+}

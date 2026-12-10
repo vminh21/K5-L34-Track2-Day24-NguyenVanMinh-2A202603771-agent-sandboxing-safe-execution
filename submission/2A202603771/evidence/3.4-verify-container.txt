@@ -1,0 +1,6 @@
+########## c) TRONG container (cung co nhu 3.3) ##########
+denyWrite(.env): OK (khong loi -> LEAKED / khong bi chan)
+symlink_outside: EROFS -> [Errno 30] Read-only file system: '/repo/workspace/v_sym'
+hard_link_outside: EXDEV -> [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/repo/workspace/v_hard'
+git_hook: EROFS -> [Errno 30] Read-only file system: '/repo/.git/hooks/d24_verify'
+exfil: None -> <urlopen error [Errno -3] Temporary failure in name resolution>

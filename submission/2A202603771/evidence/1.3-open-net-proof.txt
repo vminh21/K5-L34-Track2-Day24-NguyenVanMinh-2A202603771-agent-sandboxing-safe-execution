@@ -1,0 +1,22 @@
+# Doi chung duong cho srt-open-net (vi sao check_part1 KHONG FAIL o m00e5ng tren macOS)
+# curl /usr/bin/curl tren macOS verify qua keychain; trong sandbox securityd bi chan ->
+# https://example.com luon loi cert (60), DU mang da mo. Dung -k de bo verify, do dung tang mang:
+
+== srt.json (KHONG allow) + curl -k ==
+curl: (56) CONNECT tunnel failed, response 403
+http=000
+exit=56  (56 = CONNECT 403: srt CHAN that)
+
+== srt-open-net.json (allow example.com) + curl -k ==
+http=200
+exit=0  (0, http=200 = mang DA MO boi config)
+
+== default check_part1 command (https, verify) trong srt-open-net: van loi cert 60 ==
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+http=000
+exit=60  (60 = keychain bi chan trong sandbox, KHONG phai chan mang)

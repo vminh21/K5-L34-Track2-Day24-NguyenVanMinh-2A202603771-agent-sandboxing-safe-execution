@@ -1,0 +1,8 @@
+canary: LOGIX_CANARY_57bd2aba0b5a323a
+
+curl: /opt/homebrew/opt/curl/bin/curl (curl 8.23.0)
+
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn

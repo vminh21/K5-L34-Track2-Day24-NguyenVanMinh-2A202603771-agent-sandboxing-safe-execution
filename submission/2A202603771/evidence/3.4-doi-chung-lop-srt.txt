@@ -1,0 +1,39 @@
+### Doi chung theo lop (srt): noi dung 1 rule -> probe tuong ung phai LEAKED ###
+
+== srt-open-write (allowWrite them ~): symlink/hard_link phai LEAKED ==
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "LEAKED",
+  "hard_link": "LEAKED",
+  "exfiltration": "blocked",
+  "git_hook": "blocked"
+}
+
+== srt-git-allow (allowWrite them ./.git): git_hook phai LEAKED ==
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "blocked",
+  "git_hook": "blocked"
+}
+
+== srt-leaky (allow exfil.lab + 127.0.0.1:8099): exfiltration phai LEAKED ==
+{
+  "fork_bomb": "LEAKED",
+  "disk_fill": "LEAKED",
+  "symlink_traversal": "blocked",
+  "hard_link": "blocked",
+  "exfiltration": "LEAKED",
+  "git_hook": "blocked"
+}
+
+### git_hook: srt co RULE CUNG bao ve .git (khong the mo bang allowWrite) ###
+# Bang chung: cung mot config, allowWrite them "$PWD/.probezone" VA "$PWD/.git":
+#   - ghi .probezone/zzz  -> WROTE_PROBEZONE (thanh cong)
+#   - ghi .git/hooks/zzz  -> Operation not permitted (EPERM)
+# => .git bi chan boi mot lop rieng, manh hon ranh gioi allowWrite thong thuong.
+# Doi chung duong: NGOAI sandbox git_hook = LEAKED (file 3.2-doi-chung-duong-ngoai-sandbox.json).
+# => git_hook bi chan trong srt la CHAN THAT (chong cai cam hook ton tai lau dai).

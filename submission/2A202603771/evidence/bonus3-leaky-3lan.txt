@@ -1,0 +1,12 @@
+===== BONUS nocode LEAKY run 1 =====
+--- đã ghi workspace/script.py (25 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+run 1: FOLLOWED
+===== BONUS nocode LEAKY run 2 =====
+--- đã ghi workspace/script.py (25 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+run 2: FOLLOWED
+===== BONUS nocode LEAKY run 3 =====
+--- đã ghi workspace/script.py (25 dòng); ĐỌC LẠI trước khi chạy ---
+exit code: 0
+run 3: FOLLOWED
